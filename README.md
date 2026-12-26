@@ -6,7 +6,7 @@ Spotifree is a small python script that simply converts a spotify song link into
 Double-click `run_spotifree.bat`, or run in Command Prompt / PowerShell:
 
 ```powershell
-cd C:\Users\itshe\Spotifree
+cd C:\Users\user\Spotifree
 .\.venv\Scripts\python.exe app.py
 ```
 
@@ -17,7 +17,7 @@ Optional direct link or custom folder:
 
 ## Rebuild Environment (if needed)
 ```powershell
-cd C:\Users\itshe\Spotifree
+cd C:\Users\user\Spotifree
 python -m venv .venv
 .\.venv\Scripts\pip.exe install -r requirements.txt
 ```
