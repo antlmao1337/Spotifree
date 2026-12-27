@@ -125,7 +125,6 @@ def parse_spotify_track_url(raw_input: str) -> tuple[str, str]:
 
 
 def parse_oembed_payload(payload: dict[str, Any]) -> tuple[str, str | None]:
-    """Extract (title, thumbnail_url) from a Spotify oEmbed JSON object."""
     title = str(payload.get("title") or "").strip()
     if _is_generic_shell_title(title):
         title = ""
@@ -135,7 +134,6 @@ def parse_oembed_payload(payload: dict[str, Any]) -> tuple[str, str | None]:
 
 
 def parse_spotify_embed_html(html_text: str) -> dict[str, Any]:
-    """Extract track title, artists, duration, and best cover art from Spotify embed HTML."""
     match = _NEXT_DATA_RE.search(html_text or "")
     if not match:
         return {}
