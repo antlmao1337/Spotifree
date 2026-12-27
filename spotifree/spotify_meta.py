@@ -1,4 +1,4 @@
-"""Spotify track link validation and public metadata resolution."""
+# Spotify Track validation and metadata resolution
 
 from __future__ import annotations
 
@@ -33,12 +33,10 @@ _GENERIC_SHELL_TITLES = {
 
 
 class SpotifyLinkError(ValueError):
-    """Raised when a Spotify URL is invalid, unsupported, or cannot be resolved."""
 
 
 @dataclass(frozen=True)
 class TrackMetadata:
-    """Resolved public metadata for a Spotify track."""
 
     track_id: str
     canonical_url: str
@@ -73,7 +71,6 @@ def _is_generic_shell_title(title: str) -> bool:
 
 
 def parse_spotify_track_url(raw_input: str) -> tuple[str, str]:
-    """Validate a Spotify track URL or URI and return (track_id, canonical_url)."""
     text = (raw_input or "").strip().strip('"').strip("'")
     if not text:
         raise SpotifyLinkError("Please paste a Spotify song link first.")
@@ -219,7 +216,6 @@ def _http_get_bytes(url: str, timeout: float, max_bytes: int) -> bytes:
 
 
 def fetch_track_metadata(raw_input: str, timeout: float = 12.0) -> TrackMetadata:
-    """Resolve Spotify track metadata from Spotify's public embed page and oEmbed API."""
     track_id, canonical_url = parse_spotify_track_url(raw_input)
 
     embed_info: dict[str, Any] = {}
