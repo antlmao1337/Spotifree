@@ -1,4 +1,4 @@
-"""Spotifree Command Prompt interface with a 24-bit light gradient text banner."""
+# Banner and visual rendering
 
 from __future__ import annotations
 
@@ -35,7 +35,6 @@ _RESET = "\x1b[0m"
 _BOLD = "\x1b[1m"
 _DIM = "\x1b[2m"
 
-# Light pastel gradient stops (mint -> sky blue -> lavender)
 _GRADIENT_STOPS = (
     (0.0, (175, 250, 212)),   # Light mint
     (0.5, (175, 230, 255)),   # Light sky blue
@@ -153,7 +152,6 @@ def render_progress_bar(
     use_color: bool = True,
     use_utf8: bool = True,
 ) -> str:
-    """Render a compact visual progress bar (determinate or animated indeterminate)."""
     filled_ch = "█" if use_utf8 else "#"
     empty_ch = "░" if use_utf8 else "-"
 
@@ -220,7 +218,6 @@ def run_single_conversion(
         [str, Path, Callable[[ProgressEvent], None], threading.Event], Path
     ] = convert_spotify_to_mp3,
 ) -> Path | None:
-    """Run one Spotify-to-MP3 conversion with live visual terminal progress."""
     event_queue: queue.Queue[ProgressEvent] = queue.Queue()
     cancel_event = threading.Event()
     result_box: dict[str, Path | None] = {"path": None}
